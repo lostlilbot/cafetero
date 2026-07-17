@@ -10,7 +10,7 @@ BIN=/usr/lib/android-sdk/build-tools/debian
 PLATFORM=/usr/lib/android-sdk/platforms/android-23/android.jar
 OUT=dist
 
-rm -rf "$OUT" "$BUILD/gen" "$BUILD/obj"
+rm -rf "$OUT" "$BUILD/gen" "$BUILD/obj" "$BUILD"/*.apk "$BUILD"/classes.dex
 mkdir -p "$OUT" "$BUILD/gen" "$BUILD/obj"
 
 echo "==> aapt: compile + link resources"
@@ -47,12 +47,14 @@ if [ ! -f "$KEY" ]; then
     -dname "CN=Cafetero, OU=App, O=Cafetero, L=Siguatepeque, S=Comayagua, C=HN" >/dev/null 2>&1
 fi
 
-echo "==> apksigner (v1+v2+v3)"
+echo "==> apksigner (v2 only, no idsig)"
 "$BIN/apksigner" sign --ks "$KEY" --ks-pass pass:android --key-pass pass:android \
-  --ks-key-alias cafetero --min-sdk-version 21 --v1-signing-enabled false --v2-signing-enabled true \
+  --ks-key-alias cafetero --min-sdk-version 21 \
+  --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled false \
   --out "$OUT/Cafetero-App.apk" "$BUILD/aligned.apk"
 
-echo "==> verify"
-"$BIN/apksigner" verify --print-certs "$OUT/Cafetero-App.apk" | head -6
+echo "==> verify (v2)"
+"$BIN/apksigner" verify "$OUT/Cafetero-App.apk" 2>&1 | head -3 || true
+rm -f "$OUT/Cafetero-App.apk.idsig"
 ls -la "$OUT/Cafetero-App.apk"
 echo "DONE: dist/Cafetero-App.apk"
