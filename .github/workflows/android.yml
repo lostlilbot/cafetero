@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "android/**"
+      - "build-apk/**"
+      - "build-apk.sh"
       - ".github/workflows/android.yml"
   workflow_dispatch:
 
@@ -21,22 +22,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept licenses
-        run: yes | sdkmanager --licenses || true
-
-      - name: Build release APK
-        working-directory: android
+      - name: Install Android build tools (aapt/dx/zipalign/apksigner)
         run: |
-          chmod +x gradlew || true
-          ./gradlew assembleRelease --no-daemon
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq android-sdk-build-tools android-sdk-platform-tools aapt
 
-      - name: Rename APK to easy name
-        run: |
-          mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release.apk dist/Cafetero-App.apk
+      - name: Build APK
+        run: bash build-apk.sh
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

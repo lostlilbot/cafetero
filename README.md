@@ -39,8 +39,11 @@ Open `/client` (redirects from `/`). Staff login at `/staff` (Google OAuth, Gmai
 Copy `.env.example` to `.env.local` and fill in.
 
 ## Android app
-See [`android/README.md`](android/README.md). A **Trusted Web Activity** project
-produces **`Cafetero-App.apk`**, built & released automatically via GitHub Actions.
+A functional **`Cafetero-App.apk`** is committed in `dist/` and built with
+`build-apk.sh` (uses system Android build tools `aapt`/`dx`/`zipalign`/`apksigner` —
+no full SDK download). It is a full-screen WebView launcher for the PWA,
+installable on Android 5.0+ (API 21+). See [`android/README.md`](android/README.md)
+for the Gradle/TWA alternative and CI release workflow.
 
 ## Scripts
 - `bun dev` — dev server

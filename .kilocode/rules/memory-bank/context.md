@@ -22,7 +22,10 @@ via Google OAuth (Gmail allow-list; first allow-listed Gmail becomes admin).
 - [x] Gmail-based staff login (Google OAuth 2.0) with single-admin allow-list
 - [x] PWA: manifest.json + service worker (offline shell) + generated PNG icons
 - [x] Bilingual i18n (ES default, EN toggle) via `src/lib/i18n.ts` + context
-- [x] Android TWA project (`android/`) producing `Cafetero-App.apk` + GitHub Actions release workflow
+- [x] **Functional `Cafetero-App.apk`** built locally with system Android build tools
+      (`aapt`+`dx`+`zipalign`+`apksigner`) via `build-apk.sh` → `dist/Cafetero-App.apk`
+      (full-screen WebView launcher, installs on Android 5.0+/API 21+). Also a Gradle
+      TWA project in `android/` + GitHub Actions release workflow.
 
 ## Current Structure
 
@@ -34,7 +37,8 @@ via Google OAuth (Gmail allow-list; first allow-listed Gmail becomes admin).
 | `src/app/staff/` | Staff dashboard (StaffApp, StaffChat, MenuEditor, login) |
 | `src/app/api/` | REST routes for orders, menu, messages, auth |
 | `src/components/` | Shared UI kit + Providers |
-| `android/` | TWA Android project + GitHub Actions APK release |
+| `build-apk/` + `build-apk.sh` | No-SDK APK builder → `dist/Cafetero-App.apk` |
+| `android/` | Gradle/TWA Android project + GitHub Actions APK release |
 
 ## Notes
 
@@ -43,7 +47,12 @@ via Google OAuth (Gmail allow-list; first allow-listed Gmail becomes admin).
 - Google Fonts are unavailable at build time in the sandbox, so fonts use a
   system stack (Montserrat/Inter names aliased). Swap to `next/font` if network allows.
 - To enable real staff login, set `GOOGLE_CLIENT_ID/SECRET` and `CAFETERO_ADMIN_EMAILS`.
+- The sandbox lacks the full Android SDK; the APK is produced with the Debian
+  `android-sdk-build-tools` packages (`aapt`, `dx`, `zipalign`, `apksigner`).
+- `build-apk.sh` signs v2-only (APK installs on API 21+; `apksigner verify` reports
+  "Missing META-INF/MANIFEST.MF" only because v1 JAR signing is disabled — expected).
 
 ## Session History
 
 - 2026-07-17: Built Cafetero PWA end-to-end (client + staff + Android TWA).
+- 2026-07-17: Produced and pushed a real, installable `dist/Cafetero-App.apk` (WebView launcher).

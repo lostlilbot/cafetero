@@ -14,6 +14,16 @@
 /android/build
 /android/local.properties
 .yarn/*
+
+# aapt-based APK build intermediates (keep dist/Cafetero-App.apk)
+/build-apk/gen
+/build-apk/obj
+/build-apk/resources.apk
+/build-apk/unsigned.apk
+/build-apk/aligned.apk
+/build-apk/classes.dex
+/build-apk/debug.keystore
+/android/.android-sdk
 !.yarn/patches
 !.yarn/plugins
 !.yarn/releases

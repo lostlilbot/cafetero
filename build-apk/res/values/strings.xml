@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Easy, recognizable home-screen app name -->
+    <string name="app_name">Cafetero</string>
+    <!-- Launch URL of the deployed PWA (replace HOST before release) -->
+    <string name="app_url">https://HOST/client</string>
+</resources>
