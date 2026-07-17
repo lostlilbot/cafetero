@@ -15,7 +15,7 @@
 /android/local.properties
 .yarn/*
 
-# aapt-based APK build intermediates (keep dist/Cafetero-App.apk)
+# aapt-based APK build intermediates (keep Cafetero-App.apk at repo root)
 /build-apk/gen
 /build-apk/obj
 /build-apk/resources.apk
