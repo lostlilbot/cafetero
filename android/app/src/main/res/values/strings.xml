@@ -1,0 +1,15 @@
+<resources>
+    <!-- Easy, recognizable app name shown on the home screen / APK -->
+    <string name="app_name">Cafetero</string>
+
+    <!-- Digital Asset Links statement (replace HOST with your deployed domain) -->
+    <string name="asset_statements">
+        [{
+            "relation": ["delegate_permission/common.handle_all_urls"],
+            "target": {
+                "namespace": "web",
+                "site": "https://HOST"
+            }
+        }]
+    </string>
+</resources>

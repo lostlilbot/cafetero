@@ -4,6 +4,15 @@
 /node_modules
 /.pnp
 .pnp.*
+
+# local sqlite data
+/.data
+
+# android build outputs
+/android/.gradle
+/android/app/build
+/android/build
+/android/local.properties
 .yarn/*
 !.yarn/patches
 !.yarn/plugins

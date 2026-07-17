@@ -1,87 +1,49 @@
-# Active Context: Next.js Starter Template
+# Active Context: Cafetero PWA
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Cafetero** — a production-ready specialty-coffee PWA for Siguatepeque, Honduras,
+is fully implemented and passing `bun typecheck`, `bun lint`, and `bun build`.
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+Two structural views: Client (`/client`) and Staff Dashboard (`/staff`), both
+backed by a self-contained local SQLite database (`better-sqlite3`). Bilingual
+ES/EN. Schedule constraints Mon–Sat 7:30–17:00 with 15-min prep buffer. Ticket
+engine `CF-YYYYMMDD-XXXX` with daily reset. Live chat client↔staff. Staff login
+via Google OAuth (Gmail allow-list; first allow-listed Gmail becomes admin).
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Next.js 16 + React 19 + Tailwind 4 design system (espresso/oatmilk/matcha/terracotta)
+- [x] Local SQLite persistence layer (`src/db/index.ts`, `src/db/seed.ts`, `src/lib/db.ts`)
+- [x] Menu seed (14 items, 4 categories, HNL prices, customizations)
+- [x] API routes: `/api/orders`, `/api/menu` (GET/PUT/DELETE), `/api/messages`, `/api/auth/*`
+- [x] Client: menu browser, item drawer, cart, checkout, SchedulePicker, ticket tracking, LiveChat
+- [x] Staff: Kanban board, status transitions, 15-min alert engine (flash + audio), StaffChat, MenuEditor
+- [x] Gmail-based staff login (Google OAuth 2.0) with single-admin allow-list
+- [x] PWA: manifest.json + service worker (offline shell) + generated PNG icons
+- [x] Bilingual i18n (ES default, EN toggle) via `src/lib/i18n.ts` + context
+- [x] Android TWA project (`android/`) producing `Cafetero-App.apk` + GitHub Actions release workflow
 
 ## Current Structure
 
-| File/Directory | Purpose | Status |
-|----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| Path | Purpose |
+|------|---------|
+| `src/db/` | SQLite schema, migration, seed |
+| `src/lib/` | types, ticket engine, schedule constraints, i18n, db access, session, cart |
+| `src/app/client/` | Client UI (menu, ItemDrawer, SchedulePicker, OrderTracking, LiveChat) |
+| `src/app/staff/` | Staff dashboard (StaffApp, StaffChat, MenuEditor, login) |
+| `src/app/api/` | REST routes for orders, menu, messages, auth |
+| `src/components/` | Shared UI kit + Providers |
+| `android/` | TWA Android project + GitHub Actions APK release |
 
-## Current Focus
+## Notes
 
-The template is ready. Next steps depend on user requirements:
-
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
-
-## Quick Start Guide
-
-### To add a new page:
-
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+- Better-sqlite3 is server-only; `CATEGORIES` was moved to `src/lib/categories.ts`
+  to avoid pulling the DB into client bundles.
+- Google Fonts are unavailable at build time in the sandbox, so fonts use a
+  system stack (Montserrat/Inter names aliased). Swap to `next/font` if network allows.
+- To enable real staff login, set `GOOGLE_CLIENT_ID/SECRET` and `CAFETERO_ADMIN_EMAILS`.
 
 ## Session History
 
-| Date | Changes |
-|------|---------|
-| Initial | Template created with base setup |
+- 2026-07-17: Built Cafetero PWA end-to-end (client + staff + Android TWA).

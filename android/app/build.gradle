@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'hn.cafetero.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "hn.cafetero.app"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    // Easy, predictable APK filename.
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "Cafetero-App.apk"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'androidx.core:core:1.13.1'
+}
